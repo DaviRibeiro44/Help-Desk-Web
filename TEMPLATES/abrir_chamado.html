@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Abrir Chamado - HelpDesk Web</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>HelpDesk Web</h1>
+    <p>Abertura de chamado técnico</p>
+</header>
+
+<main>
+    <h2>Novo chamado</h2>
+
+    <form method="POST">
+        <label for="solicitante">Seu nome:</label>
+        <input type="text" id="solicitante"
+               name="solicitante" required>
+
+        <label for="titulo">Título do problema:</label>
+        <input type="text" id="titulo"
+               name="titulo" required>
+
+        <label for="categoria">Categoria:</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">Selecione</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Rede">Rede</option>
+            <option value="Outros">Outros</option>
+        </select>
+
+        <label for="prioridade">Prioridade:</label>
+        <select id="prioridade" name="prioridade" required>
+            <option value="">Selecione</option>
+            <option value="Baixa">Baixa</option>
+            <option value="Media">Média</option>
+            <option value="Alta">Alta</option>
+        </select>
+
+        <label for="descricao">Descrição do problema:</label>
+        <textarea id="descricao" name="descricao"
+                  rows="5" required></textarea>
+
+        <button type="submit">Enviar chamado</button>
+    </form>
+</main>
+
+</body>
+</html>

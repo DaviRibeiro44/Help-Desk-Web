@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Editar Chamado - HelpDesk Web</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <h1>HelpDesk Web</h1>
+    <p>Edição de chamados</p>
+</header>
+
+<main>
+    <h2>Editar chamado #{{ chamado["id"] }}</h2>
+
+    <form method="POST">
+        <label for="titulo">Título:</label>
+        <input type="text" id="titulo" name="titulo"
+               value="{{ chamado['titulo'] }}" required>
+
+        <label for="categoria">Categoria:</label>
+        <select id="categoria" name="categoria" required>
+            {% for categoria in ["Hardware", "Software", "Rede", "Outros"] %}
+            <option value="{{ categoria }}"
+                {% if chamado["categoria"] == categoria %}selected{% endif %}>
+                {{ categoria }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="prioridade">Prioridade:</label>
+        <select id="prioridade" name="prioridade" required>
+            {% for valor, nome in [("Baixa", "Baixa"), ("Media", "Média"), ("Alta", "Alta")] %}
+            <option value="{{ valor }}"
+                {% if chamado["prioridade"] == valor %}selected{% endif %}>
+                {{ nome }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao"
+                  rows="5" required>{{ chamado["descricao"] }}</textarea>
+
+        <button type="submit">Salvar alterações</button>
+    </form>
+
+    <p>
+        <a href="{{ url_for('consultar_chamados') }}">
+            Voltar aos chamados
+        </a>
+    </p>
+</main>
+</body>
+</html>

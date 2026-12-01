@@ -1,0 +1,71 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk Web</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>HelpDesk Web</h1>
+        <p>Sistema de Gerenciamento de Chamados de TI</p>
+    </header>
+
+    <main>
+
+<section class="estatisticas">
+    <h2>Painel de chamados</h2>
+
+    <div class="cards-estatisticas">
+        <div class="card-estatistica">
+            <h3>Total de chamados</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card-estatistica">
+            <h3>Abertos</h3>
+            <p>{{ abertos }}</p>
+        </div>
+
+        <div class="card-estatistica">
+            <h3>Em atendimento</h3>
+            <p>{{ em_atendimento }}</p>
+        </div>
+
+        <div class="card-estatistica">
+            <h3>Concluídos</h3>
+            <p>{{ concluidos }}</p>
+        </div>
+    </div>
+</section>
+
+        <h2>Bem-vindo ao suporte técnico!</h2>
+
+        <p>
+            Registre e acompanhe suas solicitações
+            de suporte de maneira simples e organizada.
+        </p>
+
+        <h3>Como podemos ajudar?</h3>
+
+        
+<a href="{{ url_for('abrir_chamado') }}">
+    <button type="button">Abrir chamado</button>
+</a>
+
+
+<a href="{{ url_for('consultar_chamados') }}">
+    <button type="button">Consultar chamados</button>
+</a>
+
+    </main>
+
+</body>
+</html>
+

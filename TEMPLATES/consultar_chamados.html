@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Consultar Chamados - HelpDesk Web</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>HelpDesk Web</h1>
+    <p>Consulta de chamados técnicos</p>
+</header>
+
+<main>
+    <h2>Chamados cadastrados</h2>
+
+    {% if chamados %}
+        <div style="overflow-x: auto;">
+            <table border="1" cellpadding="10"
+                   style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Solicitante</th>
+                        <th>Título</th>
+                        <th>Categoria</th>
+                        <th>Prioridade</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+               
+<tbody>
+    {% for chamado in chamados %}
+    <tr>
+        <td>{{ chamado["id"] }}</td>
+        <td>{{ chamado["solicitante"] }}</td>
+        <td>{{ chamado["titulo"] }}</td>
+        <td>{{ chamado["categoria"] }}</td>
+        <td>{{ chamado["prioridade"] }}</td>
+
+        <!-- Coluna Status -->
+        <td>
+            <form
+                action="{{ url_for('atualizar_status', id=chamado['id']) }}"
+                method="POST">
+
+                <select name="status">
+                    <option value="Aberto"
+                        {% if chamado["status"] == "Aberto" %}selected{% endif %}>
+                        Aberto
+                    </option>
+
+                    <option value="Em atendimento"
+                        {% if chamado["status"] == "Em atendimento" %}selected{% endif %}>
+                        Em atendimento
+                    </option>
+
+                    <option value="Concluído"
+                        {% if chamado["status"] == "Concluído" %}selected{% endif %}>
+                        Concluído
+                    </option>
+                </select>
+
+                <button type="submit">Atualizar</button>
+            </form>
+        </td>
+
+        <!-- Coluna Ações -->
+        <td>
+            <a href="{{ url_for('editar_chamado', id=chamado['id']) }}">
+                Editar
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+            </table>
+        </div>
+    {% else %}
+        <p>Nenhum chamado cadastrado.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('inicio') }}">Voltar ao início</a>
+    </p>
+</main>
+
+</body>
+</html>

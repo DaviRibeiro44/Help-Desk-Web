@@ -1,0 +1,89 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    color: #253047;
+}
+
+header {
+    background-color: #17365d;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+main {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+}
+/* Painel de estatísticas */
+
+.estatisticas {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.cards-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card-estatistica {
+    background-color: #eef4ff;
+    border: 1px solid #d4e3ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card-estatistica h3 {
+    color: #19375b;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card-estatistica p {
+    color: #2563eb;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .cards-estatisticas {
+        grid-template-columns: 1fr;
+    }
+}
