@@ -2,7 +2,7 @@ import sqlite3
 from flask import Flask, render_template, request
 from database import criar_tabelas, conectar
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="TEMPLATES")
 
 criar_tabelas()
 
